@@ -9,5 +9,36 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-174252-FDBF-AlonEtAlQuestion62DistinctValuationsStrongCutBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $t\\ge 3$ and $k\\ge 1$. An open necklace consists of a finite sequence of beads $x_1,\\ldots,x_n$ in which exactly $k$ colours occur. The number of beads of each colour is divisible by $t$. Recipient $i$ assigns a nonnegative real value $v_i(x)$ to each bead $x$ and values a bundle $B$ by $v_i(B)=\\sum_{x\\in B}v_i(x)$. The recipients' valuation functions are pairwise distinct.\n\nMust there be an assignment of all beads to the $t$ recipients, giving bundles $B_1,\\ldots,B_t$, such that for each colour, all bundles contain the same number of beads of that colour and the assignment uses at most $(t-1)(k+1)$ cuts? The cut count is the number of indices $1\\le r<n$ for which $x_r$ and $x_{r+1}$ go to different recipients. The assignment must be envy-free up to one bead (EF1) for every recipient. For every ordered pair $i,j$, it must satisfy\n$$v_i(B_i)\\ge v_i(B_j)-M_i(B_j),$$\nwhere $M_i(B)$ is the greatest value $v_i(x)$ of a bead $x\\in B$, and $M_i(\\varnothing)=0$.",
+          "title": "Fair EF1 necklace splitting with distinct valuations and the smaller cut bound (Alon–Grabarz–Grytczuk–Więcławska, Question 6.2)",
+          "value": "An affirmative answer would give the exact worst-case number of cuts for colour-balanced EF1 with recipient-specific valuations. The lower bound from Theorem 3.3 still holds when each recipient uses a different positive multiple of the valuation in that construction."
+        },
+        "zh": {
+          "statement": "设 $t\\ge 3$、$k\\ge 1$。一条开口项链由有限序列 $x_1,\\ldots,x_n$ 中的珠子组成，恰有 $k$ 种颜色出现，每种颜色的珠子数均可被 $t$ 整除。领取者 $i$ 对每颗珠子 $x$ 给出非负实数估值 $v_i(x)$，对一份珠子 $B$ 的估值为 $v_i(B)=\\sum_{x\\in B}v_i(x)$。各领取者的估值函数两两不同。\n\n能否把所有珠子分配给 $t$ 位领取者，得到 $B_1,\\ldots,B_t$，使得对每种颜色，各份中该颜色的珠子数相同，并且至多切割 $(t-1)(k+1)$ 次？每个满足 $1\\le r<n$ 且相邻两颗珠子 $x_r,x_{r+1}$ 分给不同领取者的下标 $r$ 计为一次切割。分配还须对每位领取者满足去除至多一颗珠子后的无嫉妒性（EF1）。具体而言，对每个有序对 $i,j$，须有\n$$v_i(B_i)\\ge v_i(B_j)-M_i(B_j),$$\n其中 $M_i(B)$ 是 $B$ 中珠子按 $v_i$ 估值的最大值，约定 $M_i(\\varnothing)=0$。",
+          "title": "不同估值下的公平去一珠无嫉妒项链分割与较小切割上限（Alon–Grabarz–Grytczuk–Więcławska，问题 6.2）",
+          "value": "若答案为是，就能确定各领取者使用不同估值时，逐色均分且满足去一珠无嫉妒性所需的最坏情形切割次数。让每位领取者对定理 3.3 构造中的估值采用不同的正倍数，其下界依然成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Noga Alon",
+          "Zuzanna Grabarz",
+          "Jarosław Grytczuk",
+          "Marta Więcławska"
+        ],
+        "locator": "arXiv:2612.09956v1, §6.3, Question 6.2 (p. 24), parenthetical (t − 1)(k + 1) cut bound, with Definition 1.1 (p. 2)",
+        "path": "README.md",
+        "prior_credit": "Alon, Grabarz, Grytczuk, and Więcławska pose the smaller-bound question in §6.3 and prove the two-recipient case in Corollary 2.6. Section 1.2 cites Biswas and Barman for colour-balanced EF1 with an unrestricted number of cuts.",
+        "revision": "df0df982cf17b54eafd48fd2ccfb2753b793712f",
+        "sha256": "bc17c857ecebf35f812c688811d351f09c621746227cc3f694a73667fb267618"
+      },
+      "state": "preparing",
+      "target_digest": "ba66571299c26bbe1bb9ba0a72303b1ab405ce454ce1e7f99abf1d702ad76939"
+    }
+  }
 }
