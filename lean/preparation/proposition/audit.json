@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The colour map with positive palette size excludes an empty necklace and includes one-colour necklaces.",
+      "clause": "ordered-necklace",
+      "conclusion": "This clause fixes the domain of the allocation assertion.",
+      "definitions": "Fin n orders the bead positions, Fin k labels colours, and Fin t labels recipients.",
+      "dependencies": "Finite types, natural order, and Function.Surjective.",
+      "hypotheses": "At least three recipients, at least one colour, and every colour occurs.",
+      "nonvacuity": "A necklace with one block of t beads per colour satisfies the domain conditions.",
+      "quantifiers": "The position sequence, finite palette, and labelled recipients are universally quantified before the allocation.",
+      "scope_and_credit": "The open line comes from §1.1 and the t ≥ 3 range from Question 6.2. The k ≥ 2 range in §6.2 concerns the common-valuation conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "By surjectivity each fibre has positive size, hence at least t beads.",
+      "clause": "colour-divisibility",
+      "conclusion": "This supplies the per-colour quota used in the fair-splitting conclusion.",
+      "definitions": "necklaceColourClass filters all positions by their colour.",
+      "dependencies": "Finset.univ, Finset.filter, Finset.card and natural divisibility.",
+      "hypotheses": "Each fibre size is divisible by the number of recipients.",
+      "nonvacuity": "A block of t beads per colour makes every quotient equal to one.",
+      "quantifiers": "For every colour c in the occurring palette.",
+      "scope_and_credit": "§1.1 states the divisibility convention used by the exact colour fairness of Definition 1.1 and Question 6.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero row is admitted. A repeated zero row can be replaced for the existence question by a distinct positive constant row, since colour balance forces equal bundle sizes.",
+      "clause": "recipient-valuations",
+      "conclusion": "The allocation may depend on the whole valuation profile.",
+      "definitions": "A row of value is an additive valuation through finite summation.",
+      "dependencies": "Functions into ℝ, Function.Injective, and finite sums.",
+      "hypotheses": "Bead values are nonnegative reals and functions on positions are pairwise distinct.",
+      "nonvacuity": "For any nonempty necklace, the rows that take constant values 1 through t are pairwise distinct.",
+      "quantifiers": "There is a value for each recipient and bead. Injectivity compares every pair of distinct recipients as functions.",
+      "scope_and_credit": "§1.2 supplies the nonnegative-valued setup and §6.3 supplies recipient-specific additivity. Rescaling each nonzero row by a suitable positive scalar and replacing zero rows by fresh positive constants preserves the relevant existence assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each occurring colour has at least t beads. Hence in a fair allocation every recipient has at least one bead of each colour.",
+      "clause": "fair-allocation",
+      "conclusion": "Equal cardinalities of each colour intersection give exactly one t-th of that colour to every recipient.",
+      "definitions": "The fibres of owner are disjoint labelled bundles whose union contains all positions.",
+      "dependencies": "Finite fibres, intersection and cardinality.",
+      "hypotheses": "The per-colour divisibility hypotheses match exact colour balance.",
+      "nonvacuity": "One bead per recipient from each block of t gives the required colour balance on the block example.",
+      "quantifiers": "For every admissible input there is one owner map. each colour and each pair of recipients is compared in that same allocation.",
+      "scope_and_credit": "Definition 1.1 gives the colour fairness and Question 6.2 asks for an assignment to recipients with specific valuations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The self-comparison holds by nonnegativity. The empty-bundle value and maximum are zero.",
+      "clause": "ef1-comparison",
+      "conclusion": "The value of i's own bundle is at least the value i assigns to j's bundle after removing its highest-valued bead.",
+      "definitions": "The summands and removable maximum all use the evaluating recipient i's valuation.",
+      "dependencies": "Mathlib finite sums, real subtraction and order, and necklaceMaxBeadValue.",
+      "hypotheses": "The additivity and nonnegativity hypotheses make removal of a most valuable bead equivalent to EF1.",
+      "nonvacuity": "Distinct constant valuation rows give equal values for equal-sized bundles, so each such row satisfies EF1.",
+      "quantifiers": "Every ordered pair i,j is tested in the same assignment.",
+      "scope_and_credit": "Definition 1.1 gives the maximum-based EF1 comparison. Question 6.2 applies it from each recipient's point of view.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty gives zero, a singleton returns the only bead value, and ties have the same maximum.",
+      "clause": "max-bead",
+      "conclusion": "The ordinary maximum is used on any nonempty bundle and the empty case yields zero.",
+      "definitions": "Finset.sup' on a nonempty finite set of real values is its maximum.",
+      "dependencies": "Mathlib finite supremum and real order.",
+      "hypotheses": "Nonempty supplies the proof required for the finite supremum.",
+      "nonvacuity": "On any balanced nonempty input each colour is represented in each bundle.",
+      "quantifiers": "The helper is applied to each compared bundle with the evaluating recipient's value function.",
+      "scope_and_credit": "The convention M(∅) = 0 is explicit in Definition 1.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last position has no successor, and the two ends do not form an edge.",
+      "clause": "adjacent-cuts",
+      "conclusion": "The number of such adjacent changes is the minimum number of physical cuts realizing the assignment.",
+      "definitions": "A cut is an owner change at adjacent positions in the given linear order.",
+      "dependencies": "Finite filtering and natural successor and order.",
+      "hypotheses": "The successor must remain in Fin n.",
+      "nonvacuity": "A single constant run incurs zero cuts. Distinct adjacent runs contribute one each.",
+      "quantifiers": "Every position with an immediate successor is tested once.",
+      "scope_and_credit": "Definition 1.1 explicitly counts adjacent ownership changes on the open necklace.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 1 this is 2(t − 1). The t ≥ 3 condition makes natural subtraction agree with ordinary subtraction here.",
+      "clause": "smaller-budget",
+      "conclusion": "The bound is inclusive at (t − 1)(k + 1).",
+      "definitions": "necklaceCutCount counts exactly the adjacent owner changes.",
+      "dependencies": "Natural arithmetic and the adjacent-cut definition.",
+      "hypotheses": "The budget uses the actual k colours and t ≥ 3 recipients.",
+      "nonvacuity": "For t = 3 and k = 1 with three beads, assigning one bead to each recipient uses two cuts and meets all conditions.",
+      "quantifiers": "The cut bound applies to the same witness that satisfies colour balance and EF1.",
+      "scope_and_credit": "This is the parenthetical bound in Question 6.2 on arXiv:2612.09956v1, §6.3, p. 24. Theorem 3.3 supplies the matching lower bound via distinct positive scalings of its valuation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1e52e4fceba20edd08b8d9229e35464757c6ab7c72d4a3b420062d92b1836aca",
+  "repository": "lean4human/L4H-20261208-174252-FDBF-AlonEtAlQuestion62DistinctValuationsStrongCutBound",
+  "reviewer_operation": "site-review-H-B5neKH2kiEIJBFl-LD9GoRgBKbolmjGfQLeD1WONQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed arXiv v1 PDF names the four authors and states both cut allowances in §6.3 on page 24. The parenthetical (t − 1)(k + 1) allowance, the divisibility convention in §1.1 and Definition 1.1 on page 2 account for all material clauses. Distinct denotes pairwise distinct valuation functions. The universal existence assertion is also equivalent if repetitions are permitted: choose positive scalars successively for the nonzero rows so that they are distinct, then choose distinct positive constant rows for the zero rows that avoid the finitely many other rows. Positive scaling preserves EF1 for the evaluating recipient, and both zero and constant valuations satisfy EF1 on every colour-balanced allocation because the bundles have equal size. This recovers the original-profile witness. Source Theorem 3.3 gives a lower bound through the same scaling, Corollary 2.6 covers two recipients, and Biswas–Barman Theorem 1 omits the cut budget. The verified frozen upstream declaration is a walk between two bundles and supplies no multirecipient solution.",
+  "source_digest": "bc17c857ecebf35f812c688811d351f09c621746227cc3f694a73667fb267618",
+  "target_id": "proposition"
+}
