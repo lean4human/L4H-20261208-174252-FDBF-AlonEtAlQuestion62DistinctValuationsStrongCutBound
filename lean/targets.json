@@ -24,6 +24,30 @@
           "value": "若答案为是，就能确定各领取者使用不同估值时，逐色均分且满足去一珠无嫉妒性所需的最坏情形切割次数。让每位领取者对定理 3.3 构造中的估值采用不同的正倍数，其下界依然成立。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty necklace cannot use a positive number of colours. Zero bead values and a single colour are allowed. For the empty-bundle helper the maximum is zero, and the cut definition excludes the final position.",
+        "correspondence": {
+          "conclusion": "One allocation simultaneously balances each colour, satisfies EF1 from every recipient's perspective, and uses at most (t − 1)(k + 1) cuts.",
+          "correspondence": "Labelling the finite positions, colours and recipients identifies the source data with the quantified functions. The labelled partition corresponds in both directions to owner. Colour intersections, pointwise sums and maxima, and adjacent gaps recover the three requirements.",
+          "definitions": "A finite ordered open necklace is a colour map on Fin n. A splitting is an owner map. Its fibres are the labelled bundles. The sums and finite maxima use a recipient's own bead values. Cuts count changes of owner across neighbouring positions.",
+          "hypotheses": "There are at least three recipients and at least one occurring colour. Each fibre size is divisible by t. Individual valuations are nonnegative, additive and pairwise distinct.",
+          "reviewer": "site-review-H-B5neKH2kiEIJBFl-LD9GoRgBKbolmjGfQLeD1WONQ",
+          "scope": "The parenthetical budget in Question 6.2 includes one colour and all t ≥ 3. The other budget in that question is (t − 1)(k + t). The paper's two-recipient result and common-valuation results address different ranges. The fixed upstream flip walk concerns two shares.",
+          "source_statement": "Question 6.2, arXiv:2612.09956v1, §6.3, p. 24, parenthetical cut allowance, with Definitions in §1.1 and Definition 1.1 on p. 2."
+        },
+        "dependencies": "The frozen target uses Mathlib for finite sets, finite sums, maxima and the real numbers. It uses no theorem from TrureTuring.",
+        "domains": "Natural counts n, k, t with t ≥ 3 and k ≥ 1. The colour map is surjective. Bead values are nonnegative reals summed over finite bundles.",
+        "evidence": {
+          "audit_sha256": "ecd35b3a8d3817364923502a9c11624e61fe8d1b4f4f6736f2e66a112efea8f2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1e52e4fceba20edd08b8d9229e35464757c6ab7c72d4a3b420062d92b1836aca"
+        },
+        "nonvacuity": "For any t ≥ 3 and k ≥ 1, the necklace with t beads in one block of each colour and mutually distinct positive constant valuations supplies admissible inputs. For t = 3 and k = 1, assigning one bead to each recipient gives two cuts and EF1.",
+        "preparer": "site-publication-df0df982cf17b54eafd48fd2ccfb2753b793712f",
+        "reviewer": "site-review-H-B5neKH2kiEIJBFl-LD9GoRgBKbolmjGfQLeD1WONQ",
+        "source_sha256": "bc17c857ecebf35f812c688811d351f09c621746227cc3f694a73667fb267618",
+        "target_digest": "ba66571299c26bbe1bb9ba0a72303b1ab405ce454ce1e7f99abf1d702ad76939"
+      },
       "source": {
         "authors": [
           "Noga Alon",
@@ -37,7 +61,7 @@
         "revision": "df0df982cf17b54eafd48fd2ccfb2753b793712f",
         "sha256": "bc17c857ecebf35f812c688811d351f09c621746227cc3f694a73667fb267618"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ba66571299c26bbe1bb9ba0a72303b1ab405ce454ce1e7f99abf1d702ad76939"
     }
   }
